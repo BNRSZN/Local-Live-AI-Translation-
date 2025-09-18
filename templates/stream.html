@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <title>Local ASR</title>
+</head>
+<body class="bg-gray-100 p-4">
+    <div class="w-6xl mx-auto">
+        <a href="/" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">< Back</a>
+
+        <h1 class="text-3xl font-bold underline mb-8 mt-4">
+          ASR on {{ mic_name }}
+        </h1>
+
+        <p class="font-normal text-xl" id="recognized-text">You can start speaking...</p>
+        <p class="font-normal text-xl mt-4" id="recognized-translated-text"></p>
+    </div>
+
+    <script>
+        function startSSEStream() {
+            const eventSource = new EventSource('/stream/{{ mic_id }}');
+
+            eventSource.onmessage = function(event) {
+                const parsed = JSON.parse(event.data);
+                document.getElementById('recognized-text').innerText = parsed.text;
+                document.getElementById('recognized-translated-text').innerText = parsed.translated_text;
+            };
+        }
+
+        startSSEStream();
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <title>Local ASR</title>
+</head>
+<body class="bg-gray-100 p-4">
+    <div class="w-2xl mx-auto">
+        {% for key, value in devices.items() %}
+            <a href="/{{ key }}" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 mr-2 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
+                {{ value }}
+            </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Flask
+flask-socketio
+vosk
+pyaudio
+sounddevice
+argostranslategui
